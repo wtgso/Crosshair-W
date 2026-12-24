@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+script_dir=$(dirname -- "$(readlink -f -- "$0")")
+if [ -x "$script_dir/../run.sh" ]; then
+    exec "$script_dir/../run.sh" "$@"
+fi
+exec "$script_dir/run.sh" "$@"

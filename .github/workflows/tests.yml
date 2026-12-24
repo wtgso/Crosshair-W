@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install GTK 4 and Wayland development dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libgtk-4-dev libcairo2-dev libgdk-pixbuf-2.0-dev libwayland-dev librsvg2-common dbus xvfb
+      - name: Check shell scripts
+        run: sh -n run.sh install.sh uninstall.sh update.sh .assets/crosshair-w
+      - name: Build release binaries
+        run: cargo build --release --manifest-path .assets/Cargo.toml
+      - name: Run test suite under virtual display
+        run: xvfb-run -a env GDK_BACKEND=x11 GSK_RENDERER=cairo GTK_A11Y=none cargo test --manifest-path .assets/Cargo.toml -- --test-threads=1

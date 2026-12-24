@@ -1,0 +1,56 @@
+[crosshair]
+shape = "designer"   # designer | cross | dot | circle; a custom image overrides it
+size = 24
+thickness = 2
+gap = 4
+color = "#00FF00"
+opacity = 0.85
+output = ""           # blank = compositor default output
+center_x = 0          # pixels from center, positive moves right
+center_y = 0          # pixels from center, positive moves down
+# image = "~/.config/crosshair-w/crosshair.png"
+
+[designer]
+name = "Sick"
+dot_shape = "square"  # square | diamond | circle
+dot_opacity = 0.0
+dot_diameter = 8
+dot_color = "#007F40"
+line_shape = "plus"   # t | plus | x | chevron
+line_tip = "rectangle" # rectangle | triangle
+line_opacity = 0.67
+line_length = 8
+line_thickness = 4
+line_offset = 4
+line_color = "#00FFFF"
+outline_target = "off" # off | both | dot | lines
+outline_opacity = 1.0
+outline_thickness = 0
+outline_color = "#000000"
+firing_shape = "t"    # t hides the top arm while firing; plus keeps the line shape
+firing_duration = 0.3 # seconds
+firing_delay = 0.1    # seconds
+firing_bloom = 0      # pixels
+
+[daemon]
+start_visible = false
+hide_on_right_click = false
+toggle_shortcut = "<Alt><Shift>z"
+global_shortcuts = false # enable from the app to request desktop approval
+
+[app]
+language = "English"         # English | Español | Français | Deutsch | Português | Русский | 中文 | 日本語
+minimize_on_boot = true      # start minimized when launched automatically on boot (--boot)
+start_on_boot = false        # manage XDG autostart desktop entry (~/.config/autostart/io.github.crosshair_w.desktop)
+close_to_tray = false        # minimize to the desktop system tray when clicking the window close button
+hardware_acceleration = false # use GPU GSK renderer when true, Cairo software renderer when false
+zoom_level = 1.0             # UI scale factor from 0.5 (50%) to 2.0 (200%)
+
+[import]
+# Bookkeeping used only when resolving an imported config with a
+# different monitor_res than your screen. Safe to leave blank.
+monitor_res = ""       # e.g. "2560x1440", set automatically on export
+keep_rel_offset = ""   # If monitor_res differs from the screen's resolution,
+# "scaled" will convert the relative offset from center in your screen to a
+# value proportional to what it was on the old resolution, while "raw" will
+# keep the exact pixel values the same.

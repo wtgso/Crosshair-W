@@ -1,0 +1,58 @@
+[package]
+name = "crosshair-w"
+version = "1.0.0"
+edition = "2021"
+description = "Crosshair W v1.0 — native Wayland click-through crosshair overlay and GTK 4 designer"
+license = "MIT"
+readme = "../.github/README.md"
+keywords = ["wayland", "crosshair", "overlay", "gaming", "gtk4"]
+categories = ["gui", "games"]
+default-run = "crosshair-w"
+
+[lib]
+name = "crosshair_w"
+path = "src/lib.rs"
+
+[[bin]]
+name = "crosshair-w"
+path = "src/bin/crosshair-w.rs"
+
+[[bin]]
+name = "crosshair-gui"
+path = "src/bin/crosshair-gui.rs"
+
+[[bin]]
+name = "crosshaird"
+path = "src/bin/crosshaird.rs"
+
+[[bin]]
+name = "crosshairctl"
+path = "src/bin/crosshairctl.rs"
+
+[dependencies]
+base64 = "0.22"
+cairo-rs = { version = "0.22", features = ["png", "svg"] }
+gdk-pixbuf = "0.22"
+gtk4 = { version = "0.11", features = ["v4_12"] }
+libc = "0.2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tempfile = "3"
+toml = "0.8"
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging", "unstable"] }
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+
+[profile.release]
+strip = "symbols"
+lto = "thin"
+codegen-units = 1
+
+[profile.dev]
+debug = 0
+strip = "debuginfo"
+
+[profile.dev.package."*"]
+debug = 0
+strip = "debuginfo"

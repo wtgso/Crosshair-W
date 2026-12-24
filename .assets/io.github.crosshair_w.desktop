@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Crosshair W
+Comment=Configure a click-through Wayland crosshair overlay for gaming
+Exec=crosshair-w
+Icon=crosshair-w
+Terminal=false
+Categories=Game;Utility;Settings;
+StartupNotify=true
+StartupWMClass=io.github.crosshair_w

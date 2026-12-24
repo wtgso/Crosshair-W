@@ -1,0 +1,9 @@
+/.assets/target/
+/.assets/bin/
+/.assets/.install-info
+*.bak
+.*.lock
+*~
+.DS_Store
+.idea/
+.vscode/
